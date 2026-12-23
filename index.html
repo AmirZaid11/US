@@ -161,6 +161,14 @@
       0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.95; }
       100% { transform: translateY(-110vh) translateX(var(--drift, 40px)) scale(0.2); opacity: 0; }
     }
+
+    /* Best-effort hide for any injected Netlify badge */
+    [class*="netlify-badge"],
+    iframe[src*="netlify.com/badge"],
+    .nl-wrap,
+    #nl-badge {
+      display: none !important;
+    }
   </style>
 </head>
 <body class="flex items-center justify-center relative">
@@ -205,8 +213,16 @@
     </div>
   </main>
 
-  <!-- Hidden Fallback Photo Upload Input -->
-  <input type="file" id="photo-upload-input" accept="image/*" class="hidden" />
+  <!-- View-Only Full-Screen Image Lightbox (no cropping, no upload prompt) -->
+  <div id="image-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4 sm:p-8 cursor-pointer" onclick="closeImageLightbox()">
+    <button id="lightbox-close-btn" aria-label="Close Full Image" onclick="closeImageLightbox()" class="fixed top-4 right-4 z-10 w-11 h-11 rounded-full bg-rose-950/80 border border-rose-300/40 text-rose-100 text-xl flex items-center justify-center hover:bg-rose-900 transition cursor-pointer">
+      ✕
+    </button>
+    <div class="max-w-5xl max-h-full flex flex-col items-center justify-center gap-3" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[84vh] w-auto h-auto object-contain rounded-lg shadow-2xl" />
+      <p id="lightbox-caption" class="serif italic text-rose-100 text-lg sm:text-xl text-center"></p>
+    </div>
+  </div>
 
   <!-- 3. HARD MATH GAME MODAL -->
   <div id="math-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
@@ -332,15 +348,12 @@
     ];
 
     let currentIndex = 0;
-    const uploadedPhotos = {};
-    let activeUploadId = null;
 
     const homeScreen = document.getElementById("home-screen");
     const bookMain = document.getElementById("book-main");
     const container = document.getElementById("page-container");
     const prevBtn = document.getElementById("prev-btn");
     const nextBtn = document.getElementById("next-btn");
-    const uploadInput = document.getElementById("photo-upload-input");
 
     // =========================================================================
     //  2. FLOATING ROSE PETALS
@@ -412,43 +425,44 @@
     });
 
     // =========================================================================
-    //  4. RENDER PHOTO SLOT (loads photos/<id>.jpg permanently)
+    //  4. RENDER PHOTO SLOT & VIEW-ONLY LIGHTBOX
     // =========================================================================
+    const imageLightbox = document.getElementById("image-lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+
+    function openImageLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxImg.alt = caption || "";
+      lightboxCaption.textContent = caption || "";
+      imageLightbox.classList.remove("hidden");
+      imageLightbox.classList.add("flex");
+    }
+
+    function closeImageLightbox() {
+      imageLightbox.classList.add("hidden");
+      imageLightbox.classList.remove("flex");
+      lightboxImg.src = "";
+    }
+
     function renderPhotoSlot(p) {
-      const imgUrl = uploadedPhotos[p.id] || ("photos/" + p.id + ".jpg");
+      const imgUrl = "photos/" + p.id + ".jpg";
+      const safeCaption = p.caption.replace(/"/g, "&quot;");
       return `
-        <div class="polaroid rounded-sm rotate-[1.8deg] w-full max-w-[300px] mx-auto cursor-pointer" onclick="triggerUpload('${p.id}')">
+        <div class="polaroid rounded-sm rotate-[1.8deg] w-full max-w-[300px] mx-auto cursor-zoom-in" onclick="openImageLightbox('${imgUrl}', &quot;${safeCaption}&quot;)">
           <div class="washi-tape"></div>
           <div class="w-full aspect-[4/5] bg-rose-100 overflow-hidden flex items-center justify-center">
-            <img src="${imgUrl}" alt="${p.caption}" class="w-full h-full object-cover"
+            <img src="${imgUrl}" alt="${safeCaption}" class="w-full h-full object-cover"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
             <div class="hidden flex-col items-center justify-center text-rose-800/60 text-xs text-center p-4">
               <span class="text-2xl mb-1">📷</span>
-              <span>Add <b>photos/${p.id}.jpg</b><br/>or click to preview</span>
+              <span>Missing <b>photos/${p.id}.jpg</b></span>
             </div>
           </div>
           <p class="serif italic text-center text-rose-950/90 text-base mt-3">${p.caption}</p>
         </div>
       `;
     }
-
-    function triggerUpload(id) {
-      activeUploadId = id;
-      uploadInput.click();
-    }
-
-    uploadInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (file && activeUploadId) {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          uploadedPhotos[activeUploadId] = ev.target.result;
-          renderPage("");
-        };
-        reader.readAsDataURL(file);
-      }
-      e.target.value = "";
-    });
 
     // =========================================================================
     //  5. RENDER BOOK PAGES
@@ -516,14 +530,12 @@
 
       container.innerHTML = `
         <div class="spread-card ${enterClass} w-full rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[460px] sm:min-h-[520px]">
-          <!-- Left Page: Notes & Story -->
           <div class="p-7 sm:p-10 flex flex-col justify-center relative border-b md:border-b-0 md:border-r border-rose-900/15">
             <span class="absolute top-5 right-6 text-rose-300/50 text-lg select-none">♡</span>
             <h2 class="serif text-3xl sm:text-4xl italic font-semibold text-rose-950 mb-4 leading-tight">${page.heading}</h2>
             <p class="text-rose-950/80 text-sm sm:text-base leading-relaxed">${page.story}</p>
             ${stickyHtml}
           </div>
-          <!-- Right Page: Polaroid Photo -->
           <div class="p-7 sm:p-10 flex flex-col items-center justify-center relative">
             ${renderPhotoSlot(page.photo)}
           </div>
@@ -548,6 +560,10 @@
     nextBtn.addEventListener("click", goNext);
 
     window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !imageLightbox.classList.contains("hidden")) {
+        closeImageLightbox();
+        return;
+      }
       if (e.key === "ArrowRight") goNext();
       if (e.key === "ArrowLeft") goPrev();
     });
@@ -584,7 +600,6 @@
     }
 
     document.getElementById("math-submit-btn").addEventListener("click", () => {
-      // (14 × 17) − (23 × 9) + √144 = 238 − 207 + 12 = 43
       if (parseInt(mathInput.value.trim(), 10) === 43) {
         mathModal.classList.add("hidden");
         mathModal.classList.remove("flex");
