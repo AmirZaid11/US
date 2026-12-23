@@ -438,6 +438,216 @@
       }
     });
 
+    // =========================================================================
+    //  PHOTO RENDERING (loads photos/<id>.jpg permanently, click to upload fallback)
+    // =========================================================================
+    function renderPhotoSlot(p) {
+      const customUrl = uploadedPhotos[p.id];
+      const src = customUrl ? customUrl : "photos/" + p.id + ".jpg";
+      return `
+        <div class="polaroid w-full max-w-[300px] sm:max-w-[320px] cursor-pointer select-none" style="transform: rotate(${p.rot || "0deg"});" onclick="triggerPhotoUpload('${p.id}')">
+          <div class="washi-tape"></div>
+          <div class="w-full aspect-[4/5] bg-rose-50 overflow-hidden flex items-center justify-center">
+            <img src="${src}" alt="${p.caption}" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/400x500/4c0519/fecdd3?text=${encodeURIComponent(p.id)}.jpg';" />
+          </div>
+          <p class="serif italic text-center text-rose-950 text-lg mt-3">${p.caption}</p>
+        </div>
+      `;
+    }
+
+    function triggerPhotoUpload(id) {
+      pendingUploadId = id;
+      uploadInput.click();
+    }
+
+    uploadInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file || !pendingUploadId) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        uploadedPhotos[pendingUploadId] = ev.target.result;
+        renderPage("");
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    // =========================================================================
+    //  PAGE RENDERING & NAVIGATION
+    // =========================================================================
+    function toggleStickyNote(el) {
+      const front = el.querySelector(".note-front");
+      const back = el.querySelector(".note-back");
+      if (!front || !back) return;
+      const showingBack = !back.classList.contains("hidden");
+      front.classList.toggle("hidden", !showingBack);
+      back.classList.toggle("hidden", showingBack);
+    }
+
+    function breakWaxSealAndOpen() {
+      const seal = document.getElementById("cover-wax-seal");
+      if (seal && !seal.classList.contains("breaking")) {
+        seal.classList.add("breaking");
+        setTimeout(() => goNext(), 380);
+      } else {
+        goNext();
+      }
+    }
+
+    function renderPage(animClass) {
+      const page = PAGES[currentIndex];
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === PAGES.length - 1;
+      const enterClass = animClass || "";
+
+      if (page.type === "cover") {
+        container.innerHTML = `
+          <div class="book-cover relative w-full max-w-[380px] sm:max-w-[420px] aspect-[3/4.1] rounded-r-2xl rounded-l-md p-8 flex flex-col items-center justify-center text-center cursor-pointer ${enterClass}" onclick="breakWaxSealAndOpen()">
+            <div class="ribbon"></div>
+            <p class="uppercase tracking-[0.35em] text-rose-200/75 text-xs mb-6">2026 → 2027</p>
+            <h1 class="serif text-5xl sm:text-6xl font-bold italic text-rose-50 leading-none tracking-wide mb-3">WAVIEST &amp;<br/>FREAKIEST</h1>
+            <div class="w-16 h-[1px] bg-rose-300/50 my-4"></div>
+            <p class="text-rose-200/80 text-xs uppercase tracking-[0.25em] mb-10">Ivy &amp; Erny</p>
+            <button id="cover-wax-seal" type="button" class="wax-seal" aria-label="Open Book">
+              <span class="serif text-rose-100 text-2xl font-bold">♥</span>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (page.type === "finale") {
+        container.innerHTML = `
+          <div class="spread-card relative w-full max-w-4xl min-h-[500px] sm:min-h-[560px] rounded-2xl p-8 sm:p-14 flex flex-col items-center justify-center text-center ${enterClass}">
+            <p class="uppercase tracking-[0.35em] text-rose-700/70 text-xs mb-4">2026 → 2027</p>
+            <h2 class="serif text-4xl sm:text-6xl italic font-semibold text-rose-950 mb-5">Still Choosing You, Ivy</h2>
+            <p class="text-rose-900/85 text-sm sm:text-lg max-w-xl leading-relaxed mb-6">
+              Thank you for every laugh, every late night, every chaotic memory, and every quiet moment we shared this year. I love you more than words can fit inside a book—and I’m so glad we’re stepping into <strong>2027</strong> together.
+            </p>
+            <p class="serif italic text-2xl text-rose-800 mb-9">— Forever Yours, Erny ♥</p>
+            <button type="button" onclick="openMathModal()" class="px-8 py-3.5 rounded-full bg-rose-700 hover:bg-rose-800 text-white text-sm font-medium tracking-wide shadow-lg transition transform hover:scale-105 cursor-pointer">
+              Return to Cover
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const stickyHtml = page.noteBack ? `
+        <div class="sticky-note mt-6 p-4 rounded-xl max-w-xs" onclick="toggleStickyNote(this)">
+          <div class="note-front">
+            <p class="text-[10px] uppercase tracking-[0.22em] text-rose-700 font-semibold mb-1">Secret Note • Tap to Flip</p>
+            <p class="serif italic text-rose-950 text-lg">A little note for you…</p>
+          </div>
+          <div class="note-back hidden">
+            <p class="serif italic text-rose-950 text-lg leading-snug">“${page.noteBack}”</p>
+          </div>
+        </div>
+      ` : "";
+
+      container.innerHTML = `
+        <div class="spread-card relative w-full max-w-4xl min-h-[500px] sm:min-h-[560px] rounded-2xl grid grid-cols-1 md:grid-cols-2 overflow-hidden ${enterClass}">
+          <!-- Left Page: Notes & Story -->
+          <div class="p-7 sm:p-11 flex flex-col justify-center relative">
+            <div class="text-rose-300/60 text-xl mb-2 select-none">♡</div>
+            <h2 class="serif text-3xl sm:text-4xl font-semibold italic text-rose-950 mb-4 leading-tight">${page.heading}</h2>
+            <p class="text-rose-950/85 text-sm sm:text-base leading-relaxed">${page.story}</p>
+            ${stickyHtml}
+          </div>
+          <!-- Right Page: Polaroid Photo -->
+          <div class="p-7 sm:p-10 flex items-center justify-center relative">
+            ${renderPhotoSlot(page.photo)}
+          </div>
+        </div>
+      `;
+    }
+
+    function goNext() {
+      if (currentIndex < PAGES.length - 1) {
+        currentIndex++;
+        renderPage(currentIndex === 1 ? "cover-open-in" : "page-enter-next");
+      }
+    }
+
+    function goPrev() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderPage("page-enter-prev");
+      }
+    }
+
+    prevBtn.addEventListener("click", goPrev);
+    nextBtn.addEventListener("click", goNext);
+
+    // Keyboard & Mobile Swipe Navigation
+    window.addEventListener("keydown", (e) => {
+      if (bookMain.classList.contains("hidden")) return;
+      if (e.key === "ArrowRight") goNext();
+      if (e.key === "ArrowLeft") goPrev();
+    });
+
+    let touchStartX = 0;
+    bookStage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    bookStage.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 55) {
+        if (diff < 0) goNext();
+        else goPrev();
+      }
+    }, { passive: true });
+
+    // Homepage -> Book Entry
+    enterBookBtn.addEventListener("click", () => {
+      playSong();
+      homeScreen.style.opacity = "0";
+      setTimeout(() => {
+        homeScreen.classList.add("hidden");
+        bookMain.classList.remove("hidden");
+        bookMain.classList.add("flex");
+        renderPage("cover-open-in");
+      }, 650);
+    });
+
+    // =========================================================================
+    //  MATH GAME, BURNING BOOK & AMIR UNLOCK
+    // =========================================================================
+    const mathModal = document.getElementById("math-modal");
+    const mathInput = document.getElementById("math-input");
+    const mathFeedback = document.getElementById("math-feedback");
+    const burnOverlay = document.getElementById("burn-overlay");
+    const ashLayer = document.getElementById("ash-layer");
+    const blackScreen = document.getElementById("black-screen");
+    const unlockBox = document.getElementById("unlock-box");
+    const islamInput = document.getElementById("islam-name-input");
+    const unlockFeedback = document.getElementById("unlock-feedback");
+
+    function openMathModal() {
+      mathInput.value = "";
+      mathFeedback.textContent = "";
+      mathModal.classList.remove("hidden");
+      mathModal.classList.add("flex");
+      mathInput.focus();
+    }
+
+    document.getElementById("math-cancel-btn").addEventListener("click", () => {
+      mathModal.classList.add("hidden");
+      mathModal.classList.remove("flex");
+    });
+
+    document.getElementById("math-submit-btn").addEventListener("click", () => {
+      const val = Number(mathInput.value.trim());
+      if (val === 43) {
+        mathModal.classList.add("hidden");
+        mathModal.classList.remove("flex");
+        currentIndex = 0;
+        renderPage("cover-open-in");
+      } else {
+        mathFeedback.textContent = "Wrong answer! Try again or admit you're a monkey 🐒";
+      }
+    });
+
     function spawnAshParticles() {
       ashLayer.innerHTML = "";
       for (let i = 0; i < 42; i++) {
