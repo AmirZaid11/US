@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>WAVIEST &amp; FREAKIEST | 2026 → 2027</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%; overflow: hidden;
       font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at 50% 42%, #3a0b19 0%, #1d040b 52%, #0c0205 100%);
-      color: #fdecef;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+      background: radial-gradient(circle at 50% 42%, #3a0d18 0%, #170409 62%, #0a0103 100%);
+      color: #fef2f2;
+      -webkit-font-smoothing: antialiased;
+      touch-action: pan-y;
     }
     .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 
     /* Warm Pulsing Candlelight Glow */
     .candle-glow {
       position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(251, 146, 60, 0.14) 0%, rgba(225, 29, 72, 0.08) 38%, transparent 70%);
+      background: radial-gradient(circle at 50% 45%, rgba(251, 146, 60, 0.14) 0%, rgba(225, 29, 72, 0.09) 38%, transparent 72%);
       animation: candleFlicker 4.5s infinite ease-in-out alternate;
     }
     @keyframes candleFlicker {
@@ -30,10 +30,13 @@
       100% { opacity: 0.8; transform: scale(0.98); }
     }
 
-    /* Floating Rose Petals */
-    .petal-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+    /* Floating Rose Petals & Embers */
+    .petal-layer {
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1;
+    }
     .rose-petal {
-      position: absolute; top: -24px; border-radius: 65% 35% 60% 40%;
+      position: absolute; top: -24px;
+      border-radius: 65% 35% 60% 40%;
       background: linear-gradient(135deg, rgba(244, 63, 94, 0.65), rgba(159, 18, 57, 0.45));
       box-shadow: 0 0 8px rgba(244, 63, 94, 0.35);
       animation: petalFall linear infinite;
@@ -45,19 +48,24 @@
       100% { transform: translateY(108vh) translateX(65px) rotate(320deg); opacity: 0; }
     }
 
-    /* Book Stage & Covers */
-    .book-stage { perspective: 2200px; z-index: 10; position: relative; }
-    .cover-card {
+    /* Book Stage & Physical Turn Animations */
+    .book-stage {
+      perspective: 2200px;
+      position: relative;
+      z-index: 10;
+    }
+    .book-cover {
       background:
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 6px),
-        linear-gradient(145deg, #5c0f24 0%, #3a0816 55%, #23040d 100%);
-      border: 1.5px solid rgba(251, 191, 199, 0.45);
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px),
+        radial-gradient(circle at 30% 20%, #6b1128 0%, #3b0714 55%, #1e030a 100%);
+      border: 1.5px solid rgba(254, 205, 211, 0.32);
       box-shadow:
-        0 35px 85px rgba(0, 0, 0, 0.88),
-        0 0 45px rgba(225, 29, 72, 0.22),
+        0 34px 80px rgba(0, 0, 0, 0.85),
+        0 0 55px rgba(225, 29, 72, 0.22),
         inset 12px 0 28px rgba(0, 0, 0, 0.55),
         inset 0 0 40px rgba(0, 0, 0, 0.45);
       transform-origin: left center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .spread-card {
       background:
@@ -69,18 +77,50 @@
         0 10px 26px rgba(0, 0, 0, 0.65),
         0 0 55px rgba(190, 18, 60, 0.2);
       border: 1px solid rgba(219, 112, 147, 0.4);
+      transform-origin: center center;
     }
 
-    /* Crimson Wax Seal */
+    .cover-open-in { animation: coverSwing 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes coverSwing {
+      0% { transform: rotateY(-22deg) scale(0.96); opacity: 0; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    }
+    .page-enter-next { animation: pageTurnNext 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pageTurnNext {
+      0% { transform: rotateY(14deg) translateX(28px) scale(0.985); opacity: 0.2; }
+      100% { transform: rotateY(0deg) translateX(0) scale(1); opacity: 1; }
+    }
+    .page-enter-prev { animation: pageTurnPrev 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes pageTurnPrev {
+      0% { transform: rotateY(-14deg) translateX(-28px) scale(0.985); opacity: 0.2; }
+      100% { transform: rotateY(0deg) translateX(0) scale(1); opacity: 1; }
+    }
+
+    /* Ribbon Bookmark */
+    .ribbon {
+      position: absolute; top: -4px; right: 26px; width: 22px; height: 64px;
+      background: linear-gradient(180deg, #e11d48 0%, #881337 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+    }
+
+    /* Crimson Wax Seal Stamp */
     .wax-seal {
       width: 68px; height: 68px; border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #e11d48 0%, #9f1239 58%, #4c0519 100%);
       border: 2px solid rgba(254, 205, 211, 0.55);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.28), inset 0 -4px 8px rgba(0, 0, 0, 0.45);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.55),
+        inset 0 2px 6px rgba(255, 255, 255, 0.28),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.45);
       display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .wax-seal:hover { transform: scale(1.09); box-shadow: 0 10px 26px rgba(225, 29, 72, 0.5); }
+    .wax-seal:hover {
+      transform: scale(1.09);
+      box-shadow: 0 10px 26px rgba(225, 29, 72, 0.5), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+    }
     .wax-seal.breaking { animation: waxBreak 0.45s ease-out forwards; }
     @keyframes waxBreak {
       0% { transform: scale(1); opacity: 1; }
@@ -90,78 +130,43 @@
 
     /* Polaroid & Washi Tape */
     .polaroid {
-      position: relative; background: #ffffff;
-      padding: 10px 10px 28px 10px;
+      position: relative;
+      background: #ffffff;
+      padding: 12px 12px 32px 12px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
       border: 1px solid rgba(0, 0, 0, 0.06);
-      transition: transform 0.25s ease;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
     }
-    .polaroid:hover { transform: rotate(0deg) scale(1.02) !important; }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.025) !important;
+      box-shadow: 0 18px 36px rgba(136, 19, 55, 0.25);
+    }
     .washi-tape {
-      position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-3deg);
-      width: 72px; height: 20px; background: rgba(254, 205, 211, 0.55);
-      border-left: 1px dashed rgba(190, 18, 60, 0.22);
-      border-right: 1px dashed rgba(190, 18, 60, 0.22);
+      position: absolute; top: -11px; left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 78px; height: 22px;
+      background: rgba(254, 205, 211, 0.62);
+      border-left: 1px dashed rgba(190, 18, 60, 0.25);
+      border-right: 1px dashed rgba(190, 18, 60, 0.25);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
       z-index: 2; pointer-events: none;
     }
 
     /* Sticky Note */
     .sticky-note {
-      background: linear-gradient(135deg, #fff1b8 0%, #fde68a 100%);
-      color: #451a03;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
-      transform: rotate(-2deg);
-      transition: transform 0.25s ease;
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+      border-left: 4px solid #e11d48;
+      box-shadow: 0 6px 16px rgba(136, 19, 55, 0.15);
+      transform: rotate(-1.5deg);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .sticky-note:hover { transform: rotate(0deg) scale(1.03); }
-
-    /* Cover swing from left outer edge */
-    .cover-open-out {
-      transform-origin: left center;
-      animation: coverSwingOut 1.1s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
-    }
-    @keyframes coverSwingOut {
-      0% { transform: perspective(2200px) rotateY(0deg); opacity: 1; }
-      100% { transform: perspective(2200px) rotateY(-120deg); opacity: 0; }
+    .sticky-note:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow: 0 10px 22px rgba(136, 19, 55, 0.22);
     }
 
-    /* Physical center-spine sheet turn overlay */
-    .turn-sheet {
-      position: absolute; top: 0; bottom: 0; width: 50%;
-      pointer-events: none; z-index: 25;
-      background: linear-gradient(90deg, #e7cfd6 0%, #fff7f9 65%, #f5e1e7 100%);
-      box-shadow: 0 0 32px rgba(0, 0, 0, 0.32);
-      backface-visibility: hidden;
-    }
-    .turn-sheet.next {
-      left: 50%; transform-origin: left center; border-radius: 0 1rem 1rem 0;
-      animation: turnSheetNext 1.25s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
-    }
-    .turn-sheet.prev {
-      left: 0; transform-origin: right center; border-radius: 1rem 0 0 1rem;
-      animation: turnSheetPrev 1.25s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
-    }
-    @keyframes turnSheetNext {
-      0% { transform: perspective(2200px) rotateY(0deg); filter: brightness(1); opacity: 0.96; }
-      50% { filter: brightness(0.84); opacity: 0.98; }
-      100% { transform: perspective(2200px) rotateY(-180deg); filter: brightness(0.95); opacity: 0; }
-    }
-    @keyframes turnSheetPrev {
-      0% { transform: perspective(2200px) rotateY(0deg); filter: brightness(1); opacity: 0.96; }
-      50% { filter: brightness(0.84); opacity: 0.98; }
-      100% { transform: perspective(2200px) rotateY(180deg); filter: brightness(0.95); opacity: 0; }
-    }
-
-    /* Burning Book + Glowing Ash Particles */
-    .fire-glow {
-      background: radial-gradient(circle at 50% 80%, #ff5722 0%, #d90429 35%, #240008 75%, #000000 100%);
-      animation: firePulse 0.45s infinite alternate;
-    }
-    @keyframes firePulse {
-      from { filter: brightness(1); }
-      to { filter: brightness(1.3); }
-    }
+    /* Ash Particles for Burning Sequence */
     .ash-particle {
       position: absolute; bottom: -20px; border-radius: 50%;
       background: radial-gradient(circle, #fde047 0%, #f97316 55%, rgba(120,53,15,0) 100%);
@@ -179,8 +184,8 @@
   <div class="candle-glow"></div>
   <div class="petal-layer" id="petal-layer"></div>
 
-  <!-- Hidden Permanent Audio (loops music/K.O.mp3 automatically) -->
-  <audio id="custom-audio" src="music/K.O.mp3" preload="auto" autoplay loop playsinline></audio>
+  <!-- Hidden Permanent Audio (loops music/K.O,mp3 automatically) -->
+  <audio id="custom-audio" src="music/K.O,mp3" preload="auto" autoplay loop playsinline></audio>
 
   <!-- Subtle Floating Audio Control (Top Right) -->
   <div class="fixed top-4 right-4 z-30 flex items-center gap-2">
@@ -190,522 +195,449 @@
   </div>
 
   <!-- 1. DEDICATION HOMEPAGE -->
-  <section id="home-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-700" style="background: radial-gradient(circle at 50% 45%, #470c1d 0%, #1d040b 60%, #090104 100%);">
+  <section id="home-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-700" style="background: radial-gradient(circle at 50% 45%, #470c1d 0%, #1d040b 60%, #090103 100%);">
     <p class="uppercase tracking-[0.38em] text-rose-300/75 text-xs mb-5">2026 → 2027</p>
-    <h1 class="serif text-5xl sm:text-6xl italic text-rose-50 leading-tight mb-4">For My Favorite<br/>Kind of Trouble.</h1>
+    <h1 class="serif text-5xl sm:text-6xl italic text-rose-50 leading-tight mb-4">For Ivy,<br />My Favorite Trouble.</h1>
     <p class="text-rose-200/75 text-sm sm:text-base max-w-md mb-10 leading-relaxed">
       Every laugh, every late night, every unfiltered moment we stole this year—saved inside one little book on the table.
     </p>
-    <button id="enter-book-btn" class="px-8 py-4 rounded-full bg-gradient-to-r from-rose-600 to-rose-800 hover:from-rose-500 hover:to-rose-700 text-white font-medium tracking-wide shadow-[0_12px_35px_rgba(225,29,72,0.45)] border border-rose-300/35 transition transform hover:scale-105 cursor-pointer">
+    <button id="enter-book-btn" class="px-8 py-4 rounded-full bg-gradient-to-r from-rose-600 to-rose-800 hover:from-rose-500 hover:to-rose-700 text-white font-medium tracking-wide shadow-[0_12px_35px_rgba(225,29,72,0.45)] transition transform hover:scale-105 cursor-pointer">
       Click Me If You Love Me 💋
     </button>
   </section>
 
   <!-- 2. MAIN BOOK STAGE -->
-  <main id="book-stage" class="book-stage w-full max-w-4xl px-3 sm:px-6 flex items-center justify-center relative hidden">
-    <div id="book-container" class="w-full relative flex items-center justify-center"></div>
-
-    <!-- Subtle Floating Edge Navigation Arrows -->
-    <button id="prev-btn" aria-label="Previous Page" class="fixed left-3 sm:left-6 bottom-5 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 z-30 w-10 h-10 rounded-full bg-rose-950/45 border border-rose-300/25 text-rose-100/80 hover:bg-rose-900/70 disabled:opacity-20 transition flex items-center justify-center cursor-pointer">
+  <main id="book-main" class="hidden w-full h-full flex items-center justify-center p-3 sm:p-6 relative z-10">
+    <!-- Subtle Side Arrows -->
+    <button id="prev-btn" aria-label="Previous Page" class="fixed left-2 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-rose-950/45 border border-rose-300/25 text-rose-100/80 hover:bg-rose-900/70 disabled:opacity-15 flex items-center justify-center backdrop-blur-sm transition cursor-pointer">
       ←
     </button>
-    <button id="next-btn" aria-label="Next Page" class="fixed right-3 sm:right-6 bottom-5 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 z-30 w-10 h-10 rounded-full bg-rose-950/45 border border-rose-300/25 text-rose-100/80 hover:bg-rose-900/70 disabled:opacity-20 transition flex items-center justify-center cursor-pointer">
+    <button id="next-btn" aria-label="Next Page" class="fixed right-2 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-rose-950/45 border border-rose-300/25 text-rose-100/80 hover:bg-rose-900/70 disabled:opacity-15 flex items-center justify-center backdrop-blur-sm transition cursor-pointer">
       →
     </button>
+
+    <div class="book-stage w-full max-w-5xl flex items-center justify-center" id="book-stage">
+      <div id="page-container" class="w-full flex items-center justify-center"></div>
+    </div>
   </main>
 
-  <!-- Hidden Image Upload Fallback (for local previewing) -->
-  <input type="file" id="photo-input" accept="image/*" class="hidden" />
+  <!-- Hidden Fallback Photo Upload Input -->
+  <input type="file" id="photo-upload-input" accept="image/*" class="hidden" />
 
   <!-- 3. HARD MATH GAME MODAL -->
   <div id="math-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-[#23060f] border border-rose-300/35 rounded-3xl max-w-md w-full p-7 text-center shadow-2xl">
-      <p class="uppercase tracking-[0.28em] text-rose-300/70 text-xs mb-2">One Last Test</p>
-      <h2 class="serif text-3xl text-rose-50 mb-3">Solve to Return to the Cover</h2>
-      <p class="text-xl font-semibold text-amber-200 mb-5">(14 × 17) − (23 × 9) + √144 = ?</p>
-      <input id="math-answer" type="number" placeholder="Your answer..." class="w-full px-4 py-3 rounded-xl bg-black/40 border border-rose-300/30 text-rose-50 text-center outline-none focus:border-rose-400 mb-3" />
+    <div class="w-full max-w-md rounded-3xl bg-[#2a0710] border border-rose-300/30 p-7 text-center shadow-2xl">
+      <p class="uppercase tracking-[0.25em] text-rose-300/75 text-[11px] mb-2">Final Gate</p>
+      <h2 class="serif text-3xl text-rose-50 mb-3">Prove You Deserve the Cover</h2>
+      <p class="text-rose-100/85 text-lg font-medium mb-5">(14 × 17) − (23 × 9) + √144 = ?</p>
+      <input id="math-input" type="number" placeholder="Type your answer..." class="w-full px-4 py-3 rounded-xl bg-black/40 border border-rose-300/30 text-rose-50 text-center text-lg outline-none focus:border-rose-400 mb-3" />
       <p id="math-feedback" class="text-xs text-rose-300 min-h-[18px] mb-4"></p>
-      <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
-        <button id="math-submit-btn" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-medium cursor-pointer transition">
-          Submit Answer
-        </button>
-        <button id="monkey-btn" class="px-5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 border border-rose-300/20 text-rose-100 text-sm font-medium cursor-pointer transition">
-          I'm a Monkey 🐒
-        </button>
+      <div class="flex flex-col gap-2.5">
+        <button id="math-submit-btn" class="w-full py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white font-medium transition cursor-pointer">Submit Answer</button>
+        <button id="monkey-btn" class="w-full py-3 rounded-full bg-stone-800 hover:bg-stone-700 border border-stone-600 text-amber-200 font-medium transition cursor-pointer">I'm a Monkey 🐒</button>
+        <button id="math-cancel-btn" class="w-full py-2 text-xs text-rose-300/70 hover:text-rose-200 cursor-pointer">Cancel</button>
       </div>
     </div>
   </div>
 
   <!-- 4. BURNING BOOK OVERLAY -->
-  <div id="burn-overlay" class="fixed inset-0 z-[60] hidden items-center justify-center fire-glow overflow-hidden transition-opacity duration-1000">
-    <div id="ash-layer" class="fixed inset-0 pointer-events-none overflow-hidden"></div>
-    <div class="relative z-10 text-center p-6">
+  <div id="burn-overlay" class="fixed inset-0 z-[60] hidden flex-col items-center justify-center overflow-hidden" style="background: radial-gradient(circle at 50% 60%, #7c2d12 0%, #450a0a 52%, #000000 100%);">
+    <div id="ash-layer" class="fixed inset-0 pointer-events-none"></div>
+    <div class="relative z-10 text-center px-6">
       <div class="text-7xl mb-4 animate-bounce">🔥</div>
-      <h2 class="serif text-5xl text-amber-100 italic drop-shadow-lg">The Book Is Burning...</h2>
+      <h2 class="serif text-4xl sm:text-5xl text-amber-100 mb-2">Burning Our Book...</h2>
+      <p class="text-amber-200/75 text-sm">You chose to be a monkey.</p>
     </div>
   </div>
 
   <!-- 5. PITCH-BLACK SCREEN & AMIR SECRET UNLOCK -->
-  <div id="black-screen" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black p-6 cursor-pointer">
-    <div id="unlock-box" class="hidden flex-col items-center gap-3 max-w-xs w-full text-center" onclick="event.stopPropagation()">
-      <p class="text-rose-200/80 text-sm tracking-wide">What is my Islam name?</p>
-      <input id="islam-name-input" type="text" placeholder="Type name..." class="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-center outline-none focus:border-rose-500" />
-      <button id="unlock-submit-btn" class="w-full py-2.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white text-sm font-medium cursor-pointer transition">
-        Unlock
-      </button>
-      <p id="unlock-msg" class="text-sm font-semibold tracking-widest text-rose-500 min-h-[20px]"></p>
+  <div id="black-screen" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black p-6">
+    <div id="unlock-box" class="hidden w-full max-w-sm text-center">
+      <p class="serif text-2xl text-rose-100/90 mb-4">What is my Islam name?</p>
+      <input id="islam-name-input" type="text" placeholder="Type name..." class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/25 text-white text-center text-lg outline-none focus:border-rose-400 mb-3" />
+      <p id="unlock-feedback" class="text-sm text-rose-400 font-semibold min-h-[22px] mb-4"></p>
+      <button id="unlock-submit-btn" class="px-8 py-2.5 rounded-full bg-rose-700 hover:bg-rose-600 text-white text-sm font-medium transition cursor-pointer">Unlock</button>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    //  PAGES DATA (Edit your permanent notes, sticky notes & captions right here)
-    //  Photos load automatically from: photos/p1.jpg ... photos/p10.jpg
+    //  BOOK CONTENT — WIRED TO YOUR EXACT 12 PHOTOS IN photos/
+    //  ivy1, ivy2, erny1, erny2, erny3, pic1 .. pic7 (.jpg)
     // =========================================================================
     const PAGES = [
       { type: "cover" },
+
       {
         type: "spread",
-        heading: "How It Started",
-        story: "Two best friends walking into 2026 with zero idea that every ordinary day would quietly turn into my favorite memory.",
-        sticky: "Tap for a secret",
-        noteBack: "I still remember the exact moment I knew you were trouble—in the best way.",
-        photo: { id: "p1", caption: "Where our 2026 began" }
+        heading: "For Ivy — The Promise",
+        story: "We walked into 2026 making one simple promise: no matter what the year throws at us, we’re crossing into 2027 side by side. Thank you for being my favorite person.",
+        noteBack: "Spoiler alert: we kept the promise, Ivy.",
+        photo: { id: "ivy1", caption: "My favorite smile in 2026", rot: "-2deg" }
       },
       {
         type: "spread",
-        heading: "Unfiltered Chaos",
-        story: "No script, no pretending—just the two of us laughing way too hard at things nobody else would ever understand.",
-        sticky: null,
-        photo: { id: "p2", caption: "Pure chaos & laughter" }
+        heading: "Simply Ivy",
+        story: "Every time I look at you I still catch myself wondering how I got this lucky. Your laugh, your energy, your softness—you make every single day lighter just by existing.",
+        photo: { id: "ivy2", caption: "Unmatched beauty & energy", rot: "2deg" }
       },
       {
         type: "spread",
-        heading: "Late Night Talks",
-        story: "Hours vanished like minutes whenever it was just us, talking about everything and nothing long past midnight.",
-        sticky: "Confession",
-        noteBack: "You are always the very first person I want to tell every little thing to.",
-        photo: { id: "p3", caption: "Past midnight with you" }
+        heading: "Erny — Her Favorite Problem",
+        story: "Let’s take a quick page to appreciate me too—showing up, making you laugh when you’re mad, keeping you safe, and still choosing you every single morning without hesitation.",
+        noteBack: "Admit it: you’re obsessed with Erny.",
+        photo: { id: "erny1", caption: "Erny in his element", rot: "-1.5deg" }
       },
       {
         type: "spread",
-        heading: "My Favorite Distraction",
-        story: "Every time I tried to focus on literally anything else, one look or one message from you ruined my plans completely.",
-        sticky: null,
-        photo: { id: "p4", caption: "Still can't focus around you" }
+        heading: "Waviest Duo Energy",
+        story: "Whether I’m acting serious or being completely chaotic just to hear you laugh, I love the version of me that exists when I’m with you.",
+        photo: { id: "erny2", caption: "The one who stole your heart", rot: "1.8deg" }
       },
       {
         type: "spread",
-        heading: "Golden Hours",
-        story: "Soft light, quiet moments, and the kind of peace that only shows up when you are right next to me.",
-        sticky: "Hidden Note",
-        noteBack: "Even in complete silence, being with you feels loud in the right way.",
-        photo: { id: "p5", caption: "My favorite view" }
+        heading: "Always In Your Corner",
+        story: "No matter how loud the world gets, I’m the guy who’s always going to ride for you, hype you up, and stay right beside you through every season.",
+        noteBack: "Forever yours, no refunds.",
+        photo: { id: "erny3", caption: "Locked in with you", rot: "-2deg" }
       },
       {
         type: "spread",
-        heading: "Waviest Energy",
-        story: "Matching energy everywhere we go—effortless, magnetic, and completely impossible for anyone else to copy.",
-        sticky: null,
-        photo: { id: "p6", caption: "Nobody matches our vibe" }
+        heading: "How 2026 Really Looked",
+        story: "Hours of messages, late-night calls, random screenshots, and moments we couldn’t stop replaying. Every little notification from you made my whole day better.",
+        photo: { id: "pic1", caption: "One of my favorite screenshots", rot: "1.5deg" }
       },
       {
         type: "spread",
-        heading: "The Freakiest Chapters",
-        story: "Some memories are definitely better kept locked between the two of us inside this book. You know which ones.",
-        sticky: "Don't read out loud",
-        noteBack: "Yeah... we're definitely never telling anyone about that night.",
-        photo: { id: "p7", caption: "Classified memory" }
+        heading: "After Midnight",
+        story: "Our best conversations always happen when the rest of the world is asleep—hours turning into minutes just talking about everything and nothing.",
+        noteBack: "Still replaying our 2 AM talks.",
+        photo: { id: "pic2", caption: "Late night memories", rot: "-1.8deg" }
       },
       {
         type: "spread",
-        heading: "Better Together",
-        story: "Through every high and every messy day, you stayed my safe space, my calm, and my best friend all at once.",
-        sticky: null,
-        photo: { id: "p8", caption: "Always my safe space" }
+        heading: "No Filter Needed",
+        story: "Laughing until our stomachs hurt at inside jokes nobody else would ever understand. Zero pretending—just 100% us, unfiltered and unforgettable.",
+        photo: { id: "pic3", caption: "Pure chaos & laughter", rot: "2deg" }
       },
       {
         type: "spread",
-        heading: "Always Choosing You",
-        story: "Out of every room I could walk into and every person I could know, I would still find my way straight back to you.",
-        sticky: "Promise",
-        noteBack: "You're stuck with me in 2027 too. No refunds.",
-        photo: { id: "p9", caption: "Every single time" }
+        heading: "Waviest & Freakiest",
+        story: "Some chapters definitely don’t belong on the internet. This page is just a quiet reminder of the energy and moments only the two of us know about.",
+        noteBack: "Don't smile like that while reading this…",
+        photo: { id: "pic4", caption: "Classified memory", rot: "-1.5deg" }
       },
       {
         type: "spread",
-        heading: "Right Before 2027",
-        story: "One last page of 2026 before we step into the next year together—still laughing, still obsessed, still us.",
-        sticky: null,
-        photo: { id: "p10", caption: "Into 2027 hand in hand" }
+        heading: "Through The Highs & Lows",
+        story: "2026 wasn’t always perfect, yet every time things got heavy we found our way back to each other stronger than before.",
+        photo: { id: "pic5", caption: "Still standing side by side", rot: "1.6deg" }
       },
-      { type: "back" }
+      {
+        type: "spread",
+        heading: "Still Choosing You",
+        story: "Out of every room I could walk into and every person I could meet, my eyes would still look for you first. Every single time.",
+        noteBack: "You're stuck with me in 2027 too.",
+        photo: { id: "pic6", caption: "My favorite chapter", rot: "-2deg" }
+      },
+      {
+        type: "spread",
+        heading: "Right Before Midnight",
+        story: "Every screenshot, every photo, every laugh brought us right here. We made it through 2026 together—turn the page for what’s waiting next.",
+        photo: { id: "pic7", caption: "Ready for 2027 together", rot: "1.5deg" }
+      },
+
+      { type: "finale" }
     ];
 
-    // State & Elements
+    // =========================================================================
+    //  STATE & DOM REFERENCES
+    // =========================================================================
     let currentIndex = 0;
-    let isFlipping = false;
-    let noteFlipped = false;
-    let pendingPhotoId = null;
     const uploadedPhotos = {};
+    let pendingUploadId = null;
 
     const homeScreen = document.getElementById("home-screen");
+    const enterBookBtn = document.getElementById("enter-book-btn");
+    const bookMain = document.getElementById("book-main");
     const bookStage = document.getElementById("book-stage");
-    const container = document.getElementById("book-container");
+    const container = document.getElementById("page-container");
     const prevBtn = document.getElementById("prev-btn");
     const nextBtn = document.getElementById("next-btn");
-    const photoInput = document.getElementById("photo-input");
+    const uploadInput = document.getElementById("photo-upload-input");
 
-    // Generate Floating Rose Petals
+    // =========================================================================
+    //  FLOATING ROSE PETALS GENERATOR
+    // =========================================================================
     (function spawnPetals() {
       const layer = document.getElementById("petal-layer");
-      for (let i = 0; i < 16; i++) {
-        const p = document.createElement("div");
-        p.className = "rose-petal";
-        const size = 10 + Math.random() * 14;
-        p.style.width = size + "px";
-        p.style.height = (size * 1.25) + "px";
-        p.style.left = (Math.random() * 100) + "vw";
-        p.style.animationDuration = (9 + Math.random() * 9) + "s";
-        p.style.animationDelay = (-Math.random() * 12) + "s";
-        layer.appendChild(p);
+      for (let i = 0; i < 18; i++) {
+        const petal = document.createElement("div");
+        petal.className = "rose-petal";
+        const size = 8 + Math.random() * 12;
+        petal.style.width = size + "px";
+        petal.style.height = size * 0.72 + "px";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = 10 + Math.random() * 14 + "s";
+        petal.style.animationDelay = -(Math.random() * 18) + "s";
+        layer.appendChild(petal);
       }
     })();
 
     // =========================================================================
-    //  PERMANENT AUDIO (music/K.O.mp3 autoplays on launch & loops forever)
+    //  PERMANENT AUDIO (music/K.O,mp3 autoplays on launch & loops forever)
     // =========================================================================
-    let audioCtx = null, musicOn = false, musicGain = null, hasCustomSong = true;
+    let musicOn = false;
     const customAudio = document.getElementById("custom-audio");
     const musicBtn = document.getElementById("music-btn");
-
     customAudio.loop = true;
     customAudio.volume = 0.65;
-    customAudio.addEventListener("error", () => { hasCustomSong = false; });
 
-    function ensureAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") audioCtx.resume();
+    function playSong() {
+      customAudio.muted = false;
+      customAudio.play().then(() => {
+        musicOn = true;
+        musicBtn.textContent = "🔊";
+      }).catch(() => {});
     }
 
-    function startAmbientChord() {
-      ensureAudio();
-      if (!musicGain) {
-        musicGain = audioCtx.createGain();
-        musicGain.gain.value = 0;
-        musicGain.connect(audioCtx.destination);
-        [220, 277.18, 329.63, 415.3].forEach(f => {
-          const osc = audioCtx.createOscillator();
-          osc.type = "sine";
-          osc.frequency.value = f;
-          osc.connect(musicGain);
-          osc.start();
-        });
-      }
-      musicGain.gain.setTargetAtTime(0.03, audioCtx.currentTime, 0.5);
+    function pauseSong() {
+      customAudio.pause();
+      musicOn = false;
+      musicBtn.textContent = "🔇";
     }
 
-    function setMusicState(on) {
-      musicOn = on;
-      musicBtn.textContent = musicOn ? "🔊" : "🔇";
-      if (hasCustomSong) {
-        if (musicGain) musicGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.25);
-        if (musicOn) {
-          customAudio.volume = 0.65;
-          const playPromise = customAudio.play();
-          if (playPromise !== undefined) {
-            playPromise.then(() => {
-              musicOn = true;
-              musicBtn.textContent = "🔊";
-            }).catch(() => {
-              musicOn = false;
-              musicBtn.textContent = "🔇";
-            });
-          }
-        } else {
-          customAudio.pause();
-        }
-      } else {
-        if (musicOn) startAmbientChord();
-        else if (musicGain) musicGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.35);
-      }
-    }
-
-    function tryAutoPlaySong() {
-      const p = customAudio.play();
-      if (p !== undefined) {
-        p.then(() => {
-          musicOn = true;
-          musicBtn.textContent = "🔊";
-        }).catch(() => {
-          const unlockOnce = () => {
-            if (!musicOn) setMusicState(true);
-            window.removeEventListener("click", unlockOnce);
-            window.removeEventListener("touchstart", unlockOnce);
-            window.removeEventListener("keydown", unlockOnce);
-          };
-          window.addEventListener("click", unlockOnce, { once: true });
-          window.addEventListener("touchstart", unlockOnce, { once: true });
-          window.addEventListener("keydown", unlockOnce, { once: true });
-        });
-      }
-    }
-    window.addEventListener("load", tryAutoPlaySong);
+    // Try immediately on load + unlock on first interaction
+    window.addEventListener("load", playSong);
+    const unlockOnce = () => {
+      if (!musicOn) playSong();
+    };
+    window.addEventListener("click", unlockOnce, { once: true });
+    window.addEventListener("touchstart", unlockOnce, { once: true });
 
     musicBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      ensureAudio();
-      setMusicState(!musicOn);
+      if (musicOn) pauseSong();
+      else playSong();
     });
 
-    function playPageFlipSound() {
-      try {
-        ensureAudio();
-        const dur = 0.16;
-        const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
-        const src = audioCtx.createBufferSource();
-        src.buffer = buf;
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.value = 1100;
-        const g = audioCtx.createGain();
-        g.gain.value = 0.08;
-        src.connect(filter);
-        filter.connect(g);
-        g.connect(audioCtx.destination);
-        src.start();
-      } catch (e) {}
-    }
-
-    // =========================================================================
-    //  HOMEPAGE → BOOK
-    // =========================================================================
-    document.getElementById("enter-book-btn").addEventListener("click", () => {
-      // Directly trigger song play inside the button click gesture (browser-safe)
-      if (!musicOn) {
-        customAudio.volume = 0.65;
-        customAudio.play().then(() => {
-          musicOn = true;
-          musicBtn.textContent = "🔊";
-        }).catch(() => {
-          setMusicState(true);
-        });
-      }
-      homeScreen.style.opacity = "0";
-      setTimeout(() => {
-        homeScreen.classList.add("hidden");
-        bookStage.classList.remove("hidden");
-        renderPage();
-      }, 650);
+    // Enter book from Dedication Homepage
+    enterBookBtn.addEventListener("click", () => {
+      playSong();
+      homeScreen.classList.add("opacity-0", "pointer-events-none");
+      bookMain.classList.remove("hidden");
+      setTimeout(() => homeScreen.classList.add("hidden"), 700);
+      renderPage("cover-open-in");
     });
 
     // =========================================================================
-    //  PHOTO LOADER (Permanent photos/p1.jpg...p10.jpg + upload fallback)
+    //  PHOTO RENDERING (Reads photos/<id>.jpg permanently, click fallback)
     // =========================================================================
-    function triggerUpload(id) {
-      pendingPhotoId = id;
-      photoInput.click();
-    }
-    photoInput.addEventListener("change", e => {
-      const f = e.target.files[0];
-      if (!f || !pendingPhotoId) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        uploadedPhotos[pendingPhotoId] = ev.target.result;
-        renderPage();
-      };
-      reader.readAsDataURL(f);
-      e.target.value = "";
-    });
-
     function renderPhotoSlot(p) {
       const permanentPath = "photos/" + p.id + ".jpg";
-      const imgUrl = uploadedPhotos[p.id] || permanentPath;
+      const src = uploadedPhotos[p.id] || permanentPath;
       return `
-        <div class="polaroid w-full max-w-[260px] mx-auto cursor-pointer" style="transform: rotate(2deg);" onclick="triggerUpload('${p.id}')">
+        <div class="polaroid w-full max-w-[300px] sm:max-w-[330px] cursor-pointer" style="transform: rotate(${p.rot});" onclick="triggerUpload('${p.id}')">
           <div class="washi-tape"></div>
-          <div class="aspect-[4/3] bg-rose-50 overflow-hidden flex items-center justify-center border border-rose-100">
-            <img src="${imgUrl}" alt="${p.caption}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="hidden flex-col items-center justify-center text-rose-400 text-xs gap-1 p-4 text-center">
-              <span class="text-2xl">📷</span>
-              <span>Add ${p.id}.jpg</span>
+          <div class="w-full aspect-[4/5] bg-rose-50 overflow-hidden flex items-center justify-center border border-rose-200/60">
+            <img src="${src}" alt="${p.caption}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden w-full h-full flex-col items-center justify-center text-rose-400 text-xs gap-2 p-4 text-center">
+              <span class="text-2xl">📸</span>
+              <span>photos/${p.id}.jpg</span>
+              <span class="opacity-70">(Tap to preview)</span>
             </div>
           </div>
-          <p class="serif italic text-center text-rose-950 text-base mt-2.5">${p.caption}</p>
+          <p class="serif italic text-center text-rose-950 text-lg mt-3 leading-snug">${p.caption}</p>
         </div>
       `;
     }
 
+    window.triggerUpload = function(id) {
+      pendingUploadId = id;
+      uploadInput.click();
+    };
+
+    uploadInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file || !pendingUploadId) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        uploadedPhotos[pendingUploadId] = ev.target.result;
+        renderPage("");
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
     // =========================================================================
-    //  RENDER COVER, SPREADS & 2027 FINALE
+    //  PAGE RENDERING
     // =========================================================================
-    function breakWaxSealAndOpen() {
+    window.breakWaxSealAndOpen = function() {
       const seal = document.getElementById("cover-wax-seal");
       if (seal && !seal.classList.contains("breaking")) {
         seal.classList.add("breaking");
-        setTimeout(() => goNext(), 360);
+        setTimeout(() => goNext(), 380);
       } else {
         goNext();
       }
-    }
+    };
 
-    function toggleNote() {
-      noteFlipped = !noteFlipped;
-      renderPage();
-    }
+    window.toggleStickyNote = function(el, text) {
+      if (el.dataset.open === "1") {
+        el.dataset.open = "0";
+        el.innerHTML = `<span class="text-xs uppercase tracking-widest text-rose-600 font-semibold">Secret Note</span><p class="serif italic text-rose-900 mt-1">Tap to reveal…</p>`;
+      } else {
+        el.dataset.open = "1";
+        el.innerHTML = `<span class="text-xs uppercase tracking-widest text-rose-600 font-semibold">For Ivy</span><p class="serif italic text-rose-950 text-lg mt-1">"${text}"</p>`;
+      }
+    };
 
-    function renderPage() {
+    function renderPage(animClass) {
       const page = PAGES[currentIndex];
       prevBtn.disabled = currentIndex === 0;
       nextBtn.disabled = currentIndex === PAGES.length - 1;
+      const enter = animClass || "";
 
       if (page.type === "cover") {
         container.innerHTML = `
-          <div class="cover-card w-full max-w-[380px] aspect-[3/4] rounded-r-3xl rounded-l-lg p-8 flex flex-col items-center justify-center text-center relative cursor-pointer" onclick="breakWaxSealAndOpen()">
-            <div class="absolute top-0 right-7 w-7 h-16 bg-gradient-to-b from-rose-600 to-rose-900 shadow-lg" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);"></div>
-            <p class="serif text-rose-200/85 text-3xl tracking-widest mb-3">2026</p>
-            <div class="w-16 h-[1px] bg-rose-300/40 mb-6"></div>
-            <h1 class="serif text-4xl sm:text-5xl italic text-rose-50 tracking-wide leading-tight mb-10">WAVIEST &amp;<br/>FREAKIEST</h1>
-            <div id="cover-wax-seal" class="wax-seal">
+          <div class="book-cover ${enter} relative w-full max-w-[420px] aspect-[3/4] rounded-r-3xl rounded-l-lg p-10 flex flex-col items-center justify-center text-center">
+            <div class="ribbon"></div>
+            <p class="serif text-rose-200/80 text-3xl tracking-widest mb-4">2026</p>
+            <div class="w-12 h-px bg-rose-300/45 mb-6"></div>
+            <h1 class="serif italic text-4xl sm:text-5xl text-rose-50 leading-tight tracking-wide mb-10">
+              WAVIEST &amp;<br />FREAKIEST
+            </h1>
+            <button id="cover-wax-seal" onclick="breakWaxSealAndOpen()" class="wax-seal" aria-label="Break wax seal to open">
               <span class="text-rose-50 text-xl">♥</span>
-            </div>
+            </button>
           </div>
         `;
-      } else if (page.type === "spread") {
-        const stickyHtml = page.sticky
-          ? `<div class="sticky-note mt-6 px-4 py-3 rounded-sm max-w-[210px] cursor-pointer text-xs leading-relaxed" onclick="toggleNote()">
-               ${noteFlipped ? page.noteBack : "📌 " + page.sticky}
-             </div>`
-          : "";
+        return;
+      }
+
+      if (page.type === "finale") {
         container.innerHTML = `
-          <div class="spread-card w-full min-h-[430px] sm:min-h-[490px] rounded-2xl grid grid-cols-1 md:grid-cols-2 overflow-hidden relative">
-            <!-- Left Page: Notes -->
-            <div class="p-7 sm:p-10 flex flex-col justify-center relative">
-              <span class="absolute top-5 left-6 text-rose-300/50 text-lg">♡</span>
-              <h2 class="serif text-3xl sm:text-4xl italic text-rose-950 mb-4">${page.heading}</h2>
-              <p class="serif text-lg sm:text-xl leading-relaxed text-rose-950/85">${page.story}</p>
-              ${stickyHtml}
-            </div>
-            <!-- Right Page: Image -->
-            <div class="p-7 sm:p-10 flex items-center justify-center relative">
-              ${renderPhotoSlot(page.photo)}
-              <span class="absolute bottom-5 right-6 text-rose-300/50 text-lg">✦</span>
-            </div>
-          </div>
-        `;
-      } else {
-        container.innerHTML = `
-          <div class="cover-card w-full max-w-[440px] min-h-[460px] rounded-3xl p-9 sm:p-12 flex flex-col items-center justify-center text-center relative">
-            <p class="uppercase tracking-[0.35em] text-rose-300/75 text-xs mb-3">Into 2027</p>
-            <h2 class="serif text-4xl italic text-rose-50 leading-tight mb-5">Still My Best Friend,<br/>Always My Love.</h2>
-            <p class="serif text-lg text-rose-100/85 leading-relaxed mb-8">
-              Loving you was the easiest thing I did all year. I am so glad it's you walking beside me out of 2026 and straight into 2027.
+          <div class="book-cover ${enter} relative w-full max-w-[440px] aspect-[3/4] rounded-r-3xl rounded-l-lg p-8 sm:p-10 flex flex-col items-center justify-center text-center">
+            <div class="ribbon"></div>
+            <p class="uppercase tracking-[0.3em] text-rose-300/80 text-[11px] mb-3">Special Dedication</p>
+            <h2 class="serif italic text-4xl sm:text-5xl text-rose-50 mb-5">Into 2027 Together</h2>
+            <p class="text-rose-100/85 text-sm sm:text-base leading-relaxed mb-8">
+              Ivy, I love you more than words on any page could ever hold. Every high, every laugh, every quiet night of 2026 meant everything because it was with you. I am so glad we’re stepping into 2027 side by side—always yours, Erny.
             </p>
-            <button onclick="openMathGame()" class="px-6 py-3 rounded-full bg-gradient-to-r from-rose-600 to-rose-800 hover:from-rose-500 hover:to-rose-700 text-white text-sm font-medium border border-rose-300/35 shadow-lg cursor-pointer transition">
+            <button onclick="openMathModal()" class="px-7 py-3 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white text-sm font-medium shadow-lg transition cursor-pointer">
               Return to Cover
             </button>
           </div>
         `;
-      }
-    }
-
-    function turnToPage(nextIndex, direction) {
-      if (isFlipping || nextIndex === currentIndex || nextIndex < 0 || nextIndex >= PAGES.length) return;
-      isFlipping = true;
-      playPageFlipSound();
-
-      if (currentIndex === 0 && direction === "next") {
-        const cover = container.firstElementChild;
-        if (cover) cover.classList.add("cover-open-out");
-        setTimeout(() => {
-          currentIndex = nextIndex;
-          noteFlipped = false;
-          renderPage();
-          isFlipping = false;
-        }, 900);
         return;
       }
 
-      const sheet = document.createElement("div");
-      sheet.className = "turn-sheet " + direction;
-      container.appendChild(sheet);
+      const noteHtml = page.noteBack
+        ? `<div class="sticky-note rounded-xl p-4 mt-6" data-open="0" onclick="toggleStickyNote(this, '${page.noteBack.replace(/'/g, "\\'")}')">
+             <span class="text-xs uppercase tracking-widest text-rose-600 font-semibold">Secret Note</span>
+             <p class="serif italic text-rose-900 mt-1">Tap to reveal…</p>
+           </div>`
+        : "";
 
-      setTimeout(() => {
-        currentIndex = nextIndex;
-        noteFlipped = false;
-        renderPage();
-      }, 620);
-
-      setTimeout(() => {
-        sheet.remove();
-        isFlipping = false;
-      }, 1260);
+      container.innerHTML = `
+        <div class="spread-card ${enter} w-full min-h-[520px] sm:min-h-[560px] rounded-2xl grid grid-cols-1 md:grid-cols-2 overflow-hidden">
+          <!-- Left Page: Notes & Story -->
+          <div class="p-7 sm:p-10 flex flex-col justify-center relative border-b md:border-b-0 md:border-r border-rose-200/70">
+            <div class="absolute top-4 left-5 text-rose-300/60 text-lg select-none">♡</div>
+            <h2 class="serif italic text-3xl sm:text-4xl text-rose-950 mb-4 leading-tight">${page.heading}</h2>
+            <p class="text-rose-950/80 text-sm sm:text-base leading-relaxed">${page.story}</p>
+            ${noteHtml}
+            <div class="absolute bottom-4 right-6 text-rose-300/60 text-sm select-none">✦</div>
+          </div>
+          <!-- Right Page: Polaroid Photo -->
+          <div class="p-7 sm:p-10 flex items-center justify-center">
+            ${renderPhotoSlot(page.photo)}
+          </div>
+        </div>
+      `;
     }
 
-    function goNext() { if (currentIndex < PAGES.length - 1) turnToPage(currentIndex + 1, "next"); }
-    function goPrev() { if (currentIndex > 0) turnToPage(currentIndex - 1, "prev"); }
+    function goNext() {
+      if (currentIndex < PAGES.length - 1) {
+        currentIndex++;
+        renderPage("page-enter-next");
+      }
+    }
+    function goPrev() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderPage("page-enter-prev");
+      }
+    }
 
     prevBtn.addEventListener("click", goPrev);
     nextBtn.addEventListener("click", goNext);
 
-    // Keyboard & Swipe Support
-    window.addEventListener("keydown", e => {
-      if (bookStage.classList.contains("hidden")) return;
+    window.addEventListener("keydown", (e) => {
+      if (bookMain.classList.contains("hidden")) return;
+      if (document.getElementById("math-modal").classList.contains("flex")) return;
       if (e.key === "ArrowRight") goNext();
       if (e.key === "ArrowLeft") goPrev();
     });
+
+    // Touch swipe navigation
     let touchStartX = 0;
-    bookStage.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-    bookStage.addEventListener("touchend", e => {
+    bookStage.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    bookStage.addEventListener("touchend", (e) => {
       const dx = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(dx) > 48) { if (dx < 0) goNext(); else goPrev(); }
+      if (dx < -55) goNext();
+      if (dx > 55) goPrev();
     }, { passive: true });
 
     // =========================================================================
-    //  2027 FINALE MATH GAME → BURNING BOOK + ASH → BLACK SCREEN → AMIR UNLOCK
+    //  2027 FINALE MATH GAME, BURNING BOOK + ASH PARTICLES & AMIR UNLOCK
     // =========================================================================
     const mathModal = document.getElementById("math-modal");
-    const mathAnswer = document.getElementById("math-answer");
+    const mathInput = document.getElementById("math-input");
     const mathFeedback = document.getElementById("math-feedback");
     const burnOverlay = document.getElementById("burn-overlay");
     const ashLayer = document.getElementById("ash-layer");
     const blackScreen = document.getElementById("black-screen");
     const unlockBox = document.getElementById("unlock-box");
     const islamInput = document.getElementById("islam-name-input");
-    const unlockMsg = document.getElementById("unlock-msg");
+    const unlockFeedback = document.getElementById("unlock-feedback");
 
-    function openMathGame() {
-      mathAnswer.value = "";
+    window.openMathModal = function() {
+      mathInput.value = "";
       mathFeedback.textContent = "";
       mathModal.classList.remove("hidden");
       mathModal.classList.add("flex");
-    }
+    };
+
+    document.getElementById("math-cancel-btn").addEventListener("click", () => {
+      mathModal.classList.add("hidden");
+      mathModal.classList.remove("flex");
+    });
 
     document.getElementById("math-submit-btn").addEventListener("click", () => {
-      if (Number(mathAnswer.value.trim()) === 43) {
+      if (parseInt(mathInput.value, 10) === 43) {
         mathModal.classList.add("hidden");
         mathModal.classList.remove("flex");
-        turnToPage(0, "prev");
+        currentIndex = 0;
+        renderPage("cover-open-in");
       } else {
-        mathFeedback.textContent = "Nope! Try again... or admit you're a monkey.";
+        mathFeedback.textContent = "Wrong answer… try again or admit you're a monkey 🐒";
       }
     });
 
     function spawnAshParticles() {
       ashLayer.innerHTML = "";
       for (let i = 0; i < 42; i++) {
-        const a = document.createElement("div");
-        a.className = "ash-particle";
+        const ash = document.createElement("div");
+        ash.className = "ash-particle";
         const size = 4 + Math.random() * 8;
-        a.style.width = size + "px";
-        a.style.height = size + "px";
-        a.style.left = (Math.random() * 100) + "vw";
-        a.style.setProperty("--drift", ((Math.random() - 0.5) * 140) + "px");
-        a.style.animationDuration = (1.6 + Math.random() * 2.2) + "s";
-        a.style.animationDelay = (Math.random() * 0.9) + "s";
-        ashLayer.appendChild(a);
+        ash.style.width = size + "px";
+        ash.style.height = size + "px";
+        ash.style.left = Math.random() * 100 + "vw";
+        ash.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
+        ash.style.animationDuration = (1.6 + Math.random() * 1.8) + "s";
+        ash.style.animationDelay = (Math.random() * 0.8) + "s";
+        ashLayer.appendChild(ash);
       }
     }
 
@@ -714,36 +646,35 @@
       mathModal.classList.remove("flex");
       burnOverlay.classList.remove("hidden");
       burnOverlay.classList.add("flex");
-      burnOverlay.style.opacity = "1";
       spawnAshParticles();
       setTimeout(() => {
-        burnOverlay.style.opacity = "0";
-        setTimeout(() => {
-          burnOverlay.classList.add("hidden");
-          burnOverlay.classList.remove("flex");
-          blackScreen.classList.remove("hidden");
-          blackScreen.classList.add("flex");
-          unlockBox.classList.add("hidden");
-        }, 900);
+        burnOverlay.classList.add("hidden");
+        burnOverlay.classList.remove("flex");
+        blackScreen.classList.remove("hidden");
+        blackScreen.classList.add("flex");
+        unlockBox.classList.add("hidden");
+        unlockFeedback.textContent = "";
       }, 2800);
     });
 
-    blackScreen.addEventListener("click", () => {
-      unlockMsg.textContent = "";
-      islamInput.value = "";
-      unlockBox.classList.remove("hidden");
-      unlockBox.classList.add("flex");
-      islamInput.focus();
+    blackScreen.addEventListener("click", (e) => {
+      if (e.target === blackScreen) {
+        unlockBox.classList.remove("hidden");
+        islamInput.focus();
+      }
     });
 
     document.getElementById("unlock-submit-btn").addEventListener("click", () => {
       if (islamInput.value.trim().toUpperCase() === "AMIR") {
         blackScreen.classList.add("hidden");
         blackScreen.classList.remove("flex");
+        unlockBox.classList.add("hidden");
+        islamInput.value = "";
+        unlockFeedback.textContent = "";
         currentIndex = 0;
-        renderPage();
+        renderPage("cover-open-in");
       } else {
-        unlockMsg.textContent = "LOGGED OUT";
+        unlockFeedback.textContent = "LOGGED OUT";
       }
     });
   </script>
