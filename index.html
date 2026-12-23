@@ -180,7 +180,7 @@
   <div class="petal-layer" id="petal-layer"></div>
 
   <!-- Hidden Permanent Audio (loops music/song.mp3 automatically) -->
-  <audio id="custom-audio" src="music/song.mp3" preload="auto" loop></audio>
+  <audio id="custom-audio" src="music/song.mp3" preload="auto" autoplay loop playsinline></audio>
 
   <!-- Subtle Floating Audio Control (Top Right) -->
   <div class="fixed top-4 right-4 z-30 flex items-center gap-2">
@@ -380,8 +380,7 @@
     const musicBtn = document.getElementById("music-btn");
 
     customAudio.loop = true;
-    customAudio.volume = 0.55;
-    customAudio.addEventListener("canplaythrough", () => { hasCustomSong = true; });
+    customAudio.volume = 0.65;
     customAudio.addEventListener("error", () => { hasCustomSong = false; });
 
     function ensureAudio() {
@@ -412,8 +411,17 @@
       if (hasCustomSong) {
         if (musicGain) musicGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.25);
         if (musicOn) {
-          customAudio.volume = 0.55;
-          customAudio.play().catch(() => {});
+          customAudio.volume = 0.65;
+          const playPromise = customAudio.play();
+          if (playPromise !== undefined) {
+            playPromise.then(() => {
+              musicOn = true;
+              musicBtn.textContent = "🔊";
+            }).catch(() => {
+              musicOn = false;
+              musicBtn.textContent = "🔇";
+            });
+          }
         } else {
           customAudio.pause();
         }
@@ -424,22 +432,28 @@
     }
 
     function tryAutoPlaySong() {
-      customAudio.play().then(() => {
-        musicOn = true;
-        musicBtn.textContent = "🔊";
-      }).catch(() => {
-        const unlockOnce = () => {
-          if (!musicOn) setMusicState(true);
-          window.removeEventListener("pointerdown", unlockOnce);
-          window.removeEventListener("keydown", unlockOnce);
-        };
-        window.addEventListener("pointerdown", unlockOnce, { once: true });
-        window.addEventListener("keydown", unlockOnce, { once: true });
-      });
+      const p = customAudio.play();
+      if (p !== undefined) {
+        p.then(() => {
+          musicOn = true;
+          musicBtn.textContent = "🔊";
+        }).catch(() => {
+          const unlockOnce = () => {
+            if (!musicOn) setMusicState(true);
+            window.removeEventListener("click", unlockOnce);
+            window.removeEventListener("touchstart", unlockOnce);
+            window.removeEventListener("keydown", unlockOnce);
+          };
+          window.addEventListener("click", unlockOnce, { once: true });
+          window.addEventListener("touchstart", unlockOnce, { once: true });
+          window.addEventListener("keydown", unlockOnce, { once: true });
+        });
+      }
     }
     window.addEventListener("load", tryAutoPlaySong);
 
-    musicBtn.addEventListener("click", () => {
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
       ensureAudio();
       setMusicState(!musicOn);
     });
@@ -469,13 +483,22 @@
     //  HOMEPAGE → BOOK
     // =========================================================================
     document.getElementById("enter-book-btn").addEventListener("click", () => {
+      // Directly trigger song play inside the button click gesture (browser-safe)
+      if (!musicOn) {
+        customAudio.volume = 0.65;
+        customAudio.play().then(() => {
+          musicOn = true;
+          musicBtn.textContent = "🔊";
+        }).catch(() => {
+          setMusicState(true);
+        });
+      }
       homeScreen.style.opacity = "0";
       setTimeout(() => {
         homeScreen.classList.add("hidden");
         bookStage.classList.remove("hidden");
         renderPage();
       }, 650);
-      if (!musicOn) setMusicState(true);
     });
 
     // =========================================================================
